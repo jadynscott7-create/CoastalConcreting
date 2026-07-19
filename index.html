@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coastal Concreting Illawarra — licensed and insured concreting across Shellharbour, Albion Park, Wollongong and surrounding areas.">
+  <title>Coastal Concreting Illawarra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#0b0b0b;
+      --charcoal:#171717;
+      --grey:#686868;
+      --light:#f3f3f1;
+      --white:#fff;
+      --accent:#d8d8d3;
+      --line:rgba(0,0,0,.12);
+      --shadow:0 24px 70px rgba(0,0,0,.22);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--black);background:#fff;line-height:1.6
+    }
+    img{display:block;width:100%}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    .container{width:min(1180px,calc(100% - 36px));margin:auto}
+
+    .header{
+      position:fixed;inset:0 0 auto 0;z-index:1000;background:rgba(8,8,8,.82);
+      backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.09)
+    }
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff}
+    .brand-logo{
+      width:52px;height:52px;border-radius:14px;background:#fff;padding:6px;overflow:hidden
+    }
+    .brand-logo img{height:100%;object-fit:contain}
+    .brand-copy strong{display:block;line-height:1;font-size:1rem}
+    .brand-copy span{display:block;margin-top:5px;color:rgba(255,255,255,.58);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:24px;color:rgba(255,255,255,.82);font-weight:700;font-size:.92rem}
+    .nav-links a:hover{color:#fff}
+    .nav-cta{padding:12px 18px;border-radius:999px;background:#fff;color:#111!important;font-weight:900}
+    .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:1.2rem}
+
+    .hero{
+      min-height:840px;display:grid;align-items:end;color:#fff;position:relative;overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.66) 44%,rgba(0,0,0,.18) 100%),
+        url("project-modern.jpeg") center/cover no-repeat;
+      padding:150px 0 88px
+    }
+    .hero::after{
+      content:"";position:absolute;inset:auto -150px -210px auto;width:560px;height:560px;border-radius:50%;
+      background:rgba(255,255,255,.09)
+    }
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.1);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase
+    }
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.12)}
+    h1{margin:20px 0 20px;max-width:820px;font-size:clamp(3.4rem,7.5vw,7rem);line-height:.92;letter-spacing:-.07em}
+    h1 span{color:#d9d9d3}
+    .hero-copy{max-width:670px;color:rgba(255,255,255,.76);font-size:clamp(1rem,2vw,1.18rem)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{
+      min-height:56px;padding:0 22px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid transparent;font-weight:900;transition:.2s ease
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:#fff;color:#111;box-shadow:0 14px 38px rgba(255,255,255,.18)}
+    .btn-secondary{border-color:rgba(255,255,255,.27);background:rgba(255,255,255,.07);color:#fff}
+    .hero-card{
+      padding:27px;border-radius:var(--radius);background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);box-shadow:var(--shadow)
+    }
+    .hero-card h3{margin:0 0 12px;font-size:1.15rem}
+    .hero-card ul{list-style:none;padding:0;margin:0}
+    .hero-card li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.76)}
+    .hero-card li:last-child{border-bottom:0}
+    .tick{font-weight:900;margin-right:8px}
+
+    .trust{position:relative;z-index:4;margin-top:-40px}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+    .trust-item{padding:25px 22px;border-right:1px solid var(--line)}
+    .trust-item:last-child{border-right:0}
+    .trust-item strong{display:block;font-size:1.28rem}
+    .trust-item span{font-size:.86rem;color:var(--grey)}
+
+    section{padding:100px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:34px}
+    .section-head h2{margin:14px 0 0;font-size:clamp(2.4rem,5vw,4.8rem);line-height:.98;letter-spacing:-.06em}
+    .section-head p{max-width:560px;margin:0;color:var(--grey)}
+
+    .services{background:var(--light)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{
+      min-height:280px;padding:26px;border-radius:22px;background:#fff;border:1px solid var(--line);
+      box-shadow:0 14px 34px rgba(0,0,0,.05);transition:.2s ease
+    }
+    .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .service-icon{width:52px;height:52px;border-radius:15px;background:#efefeb;display:grid;place-items:center;font-size:1.35rem}
+    .service-card h3{margin:20px 0 10px;font-size:1.22rem}
+    .service-card p{margin:0;color:var(--grey);font-size:.93rem}
+
+    .portfolio-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}
+    .portfolio-stack{display:grid;gap:18px}
+    .project{
+      position:relative;overflow:hidden;border-radius:24px;min-height:285px;background:#111;box-shadow:var(--shadow)
+    }
+    .project.large{min-height:650px}
+    .project img{height:100%;object-fit:cover}
+    .project::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.76) 100%)}
+    .project-label{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff}
+    .project-label strong{display:block;font-size:1.16rem}
+    .project-label span{display:block;color:rgba(255,255,255,.7);font-size:.86rem;margin-top:4px}
+
+    .about{background:var(--black);color:#fff}
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:54px;align-items:center}
+    .about-image{min-height:560px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+    .about-image img{height:100%;object-fit:cover}
+    .about-copy h2{margin:14px 0 18px;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1;letter-spacing:-.06em}
+    .about-copy p{color:rgba(255,255,255,.66)}
+    .feature-list{display:grid;gap:12px;margin-top:26px}
+    .feature{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+    .feature strong{display:block}
+    .feature span{display:block;color:rgba(255,255,255,.58);font-size:.9rem;margin-top:4px}
+
+    .reviews{background:#202020;color:#fff}
+    .reviews .section-head p{color:rgba(255,255,255,.65)}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review-card{padding:25px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+    .stars{color:#ffd35e;letter-spacing:.12em}
+    .review-card p{color:rgba(255,255,255,.75)}
+    .review-card strong{display:block;margin-top:16px}
+    .review-card span{display:block;color:rgba(255,255,255,.52);font-size:.84rem;margin-top:3px}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .contact-copy,.quote-panel{padding:34px;border-radius:26px}
+    .contact-copy{background:var(--light);border:1px solid var(--line)}
+    .contact-copy h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.055em;margin:16px 0}
+    .contact-copy p{color:var(--grey)}
+    .areas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+    .area{padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:.88rem}
+    .quote-panel{background:var(--charcoal);color:#fff;box-shadow:var(--shadow)}
+    .quote-panel h3{font-size:2rem;letter-spacing:-.04em;margin:0 0 8px}
+    .quote-panel p{color:rgba(255,255,255,.7)}
+    .quote-form{display:grid;gap:12px;margin-top:20px}
+    .field{width:100%;padding:15px 16px;border:0;border-radius:13px;outline:0;background:rgba(255,255,255,.98)}
+    textarea.field{min-height:120px;resize:vertical}
+    .submit{border:0;cursor:pointer;background:#fff;color:#111}
+
+    footer{background:#070707;color:#fff;padding:48px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:36px}
+    footer p,footer a,footer span{color:rgba(255,255,255,.62)}
+    footer h4{margin:0 0 12px}
+    .footer-links{display:grid;gap:8px}
+    .copyright{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);font-size:.82rem}
+    .mobile-call{display:none}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .nav-links{display:none;position:absolute;top:82px;left:18px;right:18px;padding:18px;border-radius:16px;background:#171717;box-shadow:var(--shadow)}
+      .nav-links.open{display:grid}
+      .menu-btn{display:block}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{min-height:auto;background-position:60% center}
+      .hero-card{max-width:520px}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}
+      .trust-item:nth-child(2){border-right:0}
+      .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .service-grid,.review-grid{grid-template-columns:repeat(2,1fr)}
+      .portfolio-grid{grid-template-columns:1fr}
+      .project.large{min-height:480px}
+      .section-head{display:block}
+      .section-head p{margin-top:16px}
+    }
+    @media(max-width:620px){
+      .container{width:min(100% - 28px,1180px)}
+      .brand-copy span{display:none}
+      h1{font-size:clamp(3rem,15vw,5rem)}
+      .hero{padding:138px 0 64px}
+      .hero-actions{display:grid}
+      .btn{width:100%}
+      .trust{margin-top:-22px}
+      .trust-item{padding:19px 15px}
+      .trust-item strong{font-size:1.05rem}
+      section{padding:76px 0}
+      .service-grid,.review-grid,.footer-grid{grid-template-columns:1fr}
+      .project.large{min-height:400px}
+      .about-image{min-height:420px}
+      .areas{grid-template-columns:1fr}
+      .mobile-call{
+        display:flex;position:fixed;z-index:999;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
+        min-height:58px;align-items:center;justify-content:center;border-radius:16px;background:#fff;color:#111;
+        font-weight:900;box-shadow:0 16px 40px rgba(0,0,0,.28)
+      }
+      body{padding-bottom:76px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="brand-logo"><img src="logo.jpeg" alt="Coastal Concreting Illawarra logo"></div>
+        <div class="brand-copy">
+          <strong>Coastal Concreting Illawarra</strong>
+          <span>Licensed & insured</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a class="nav-cta" href="tel:0481746047">Call 0481 746 047</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Shellharbour · Albion Park · Wollongong</span>
+          <h1>Concrete built to <span>last.</span></h1>
+          <p class="hero-copy">
+            Premium residential and commercial concreting with clean finishes, reliable communication and workmanship that speaks for itself.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:0481746047">Call 0481 746 047</a>
+            <a class="btn btn-secondary" href="#quote">Request a free quote</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Why choose Coastal Concreting</h3>
+          <ul>
+            <li><span class="tick">✓</span> Fully licensed and insured</li>
+            <li><span class="tick">✓</span> Approved council crossover contractor</li>
+            <li><span class="tick">✓</span> Residential and commercial projects</li>
+            <li><span class="tick">✓</span> 100% recommended on Facebook</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust-grid">
+        <div class="trust-item"><strong>Licensed</strong><span>Professional contractor</span></div>
+        <div class="trust-item"><strong>Insured</strong><span>Peace of mind on-site</span></div>
+        <div class="trust-item"><strong>100%</strong><span>Recommended in reviews</span></div>
+        <div class="trust-item"><strong>Free Quotes</strong><span>Clear project pricing</span></div>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Our services</span>
+            <h2>Concrete for every space.</h2>
+          </div>
+          <p>From new driveways and house slabs to pathways, patios and decorative finishes, every project is completed with care from preparation through to the final finish.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="service-icon">🏠</div><h3>Concrete Driveways</h3><p>New driveways and replacements designed for durability, drainage and strong street appeal.</p></article>
+          <article class="service-card reveal"><div class="service-icon">🏗️</div><h3>House & Garage Slabs</h3><p>Accurate preparation, formwork and concrete placement for residential slabs and foundations.</p></article>
+          <article class="service-card reveal"><div class="service-icon">◼️</div><h3>Exposed Aggregate</h3><p>Premium decorative finishes that combine texture, durability and a high-end appearance.</p></article>
+          <article class="service-card reveal"><div class="service-icon">🌿</div><h3>Patios & Outdoor Areas</h3><p>Functional outdoor entertaining areas built to complement the home and landscape.</p></article>
+          <article class="service-card reveal"><div class="service-icon">↗️</div><h3>Footpaths & Crossovers</h3><p>Clean, compliant pathways and council crossover work across the local region.</p></article>
+          <article class="service-card reveal"><div class="service-icon">🛠️</div><h3>Repairs & Resurfacing</h3><p>Concrete repairs and surface improvements for tired or damaged areas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Completed projects</span>
+            <h2>Real work. Real results.</h2>
+          </div>
+          <p>A selection of residential concreting projects completed across the Illawarra and surrounding regions.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="project large reveal">
+            <img src="project-modern.jpeg" alt="Modern black concrete driveway">
+            <div class="project-label"><strong>Modern residential driveways</strong><span>Strong contrast, clean edges and a premium finish.</span></div>
+          </article>
+          <div class="portfolio-stack">
+            <article class="project reveal">
+              <img src="project-exposed.jpeg" alt="Exposed aggregate driveway">
+              <div class="project-label"><strong>Exposed aggregate</strong><span>Decorative concrete built for everyday use.</span></div>
+            </article>
+            <article class="project reveal">
+              <img src="project-slope.jpeg" alt="Concrete driveway on sloping property">
+              <div class="project-label"><strong>Sloped access solutions</strong><span>Careful shaping, levels and drainage.</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" style="margin-top:18px;grid-template-columns:.88fr 1.12fr;">
+          <article class="project reveal">
+            <img src="project-drone.jpeg" alt="Aerial view of completed concrete driveway">
+            <div class="project-label"><strong>Large residential projects</strong><span>Complete site coverage with consistent finishing.</span></div>
+          </article>
+          <article class="project reveal">
+            <img src="project-exposed.jpeg" alt="Completed exposed aggregate driveway">
+            <div class="project-label"><strong>Driveways & garage access</strong><span>Built to suit the home and surrounding landscape.</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img src="project-drone.jpeg" alt="Coastal Concreting Illawarra completed project">
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">About the team</span>
+          <h2>Easy to deal with. Serious about quality.</h2>
+          <p>
+            Coastal Concreting Illawarra is a fully licensed and insured concreting contractor servicing Shellharbour, Albion Park, Wollongong and surrounding areas.
+          </p>
+          <p>
+            Daniel and the team are known for clear communication, reliable scheduling, tidy worksites and high-quality finished results.
+          </p>
+          <div class="feature-list">
+            <div class="feature"><strong>Clear communication</strong><span>Simple updates from the first quote through to completion.</span></div>
+            <div class="feature"><strong>On-time delivery</strong><span>Projects planned carefully and completed efficiently.</span></div>
+            <div class="feature"><strong>Tidy workmanship</strong><span>Respectful worksites and thorough clean-up after the job.</span></div>
+            <div class="feature"><strong>Quality finishes</strong><span>Careful preparation and attention to the final details.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Customer reviews</span>
+            <h2>100% recommended.</h2>
+          </div>
+          <p>Customers consistently praise the team for communication, punctuality, tidy work and flawless results.</p>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“The team completed the concrete for our garage and pergola. The whole process was smooth, communication was easy and the result was immaculate.”</p>
+            <strong>Skye Kokkoris</strong><span>Facebook recommendation</span>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Everything ran smoothly from the first quote to the job being completed on time. Couldn’t be happier with the result.”</p>
+            <strong>Ryan Kirkland</strong><span>Facebook recommendation</span>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Dan was always on time, true to his word and his work is flawless. Don’t look anywhere else for a new driveway.”</p>
+            <strong>Courtney Lamerton</strong><span>Facebook recommendation</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Service area</span>
+          <h2>Serving the Illawarra and surrounding regions.</h2>
+          <p>Contact the team to discuss your driveway, slab, pathway, patio or commercial concrete project.</p>
+          <div class="areas">
+            <div class="area">Shellharbour</div>
+            <div class="area">Albion Park</div>
+            <div class="area">Wollongong</div>
+            <div class="area">Illawarra</div>
+            <div class="area">Surrounding suburbs</div>
+            <div class="area">Commercial projects</div>
+          </div>
+        </div>
+
+        <div class="quote-panel reveal">
+          <h3>Request a free quote</h3>
+          <p>Send your project details directly to Coastal Concreting Illawarra.</p>
+          <form class="quote-form" id="quoteForm">
+            <input class="field" id="name" type="text" placeholder="Your name" required>
+            <input class="field" id="phone" type="tel" placeholder="Phone number" required>
+            <select class="field" id="service" required>
+              <option value="">Select a service</option>
+              <option>Concrete driveway</option>
+              <option>House or garage slab</option>
+              <option>Exposed aggregate</option>
+              <option>Patio or outdoor area</option>
+              <option>Footpath or crossover</option>
+              <option>Concrete repair or resurfacing</option>
+              <option>Other concreting work</option>
+            </select>
+            <textarea class="field" id="message" placeholder="Tell us briefly about the project"></textarea>
+            <button class="btn submit" type="submit">Send enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <div class="brand-logo"><img src="logo.jpeg" alt="Coastal Concreting Illawarra logo"></div>
+            <div class="brand-copy">
+              <strong>Coastal Concreting Illawarra</strong>
+              <span>Licensed & insured</span>
+            </div>
+          </a>
+          <p style="max-width:470px;margin-top:18px;">Premium residential and commercial concreting across Shellharbour, Albion Park, Wollongong and surrounding areas.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="tel:0481746047">0481 746 047</a>
+            <a href="mailto:danielcrawford292@gmail.com">danielcrawford292@gmail.com</a>
+          </div>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <div class="footer-links">
+            <span>Driveways</span>
+            <span>Slabs</span>
+            <span>Exposed aggregate</span>
+            <span>Paths & patios</span>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Coastal Concreting Illawarra. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:0481746047">📞 Call Coastal Concreting</a>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    document.querySelectorAll("#navLinks a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent("Website enquiry — " + service);
+      const body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Service: " + service + "\n\n" +
+        "Project details:\n" + message
+      );
+
+      window.location.href = "mailto:danielcrawford292@gmail.com?subject=" + subject + "&body=" + body;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
